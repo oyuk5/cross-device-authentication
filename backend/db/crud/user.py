@@ -2,10 +2,11 @@
 
 from typing import Optional
 
-from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from db.models.user import User
+from sqlalchemy.orm import Session
+
 from app.schemas.user import UserCreate, UserResponse
+from db.models.user import User
 
 
 class UserCRUD:

@@ -1,6 +1,6 @@
 # TODO: this is only placeholder for docker compose, update or remove later
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict
 
 
 class UserBase(BaseModel):

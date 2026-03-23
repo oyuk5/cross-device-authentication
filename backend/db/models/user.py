@@ -1,7 +1,7 @@
 # TODO: this is only placeholder for docker compose, update or remove later
 
-from sqlalchemy import Column, Integer, String
 from db.base import Base
+from sqlalchemy import Column, Integer, String
 
 
 class User(Base):

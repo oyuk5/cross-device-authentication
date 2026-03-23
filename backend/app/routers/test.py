@@ -1,9 +1,9 @@
 # TODO: this is only placeholder for docker compose, remove file
 
+from datetime import datetime
 from typing import Optional
 
 from fastapi import APIRouter, Depends
-from datetime import datetime
 from sqlalchemy.orm import Session
 
 from app.schemas.test import TestRequest, TestResponse

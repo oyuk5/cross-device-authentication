@@ -1,8 +1,9 @@
 # TODO: this is only placeholder for docker compose, remove file
 
-from pydantic import BaseModel, Field
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, Field
 
 
 class TestRequest(BaseModel):

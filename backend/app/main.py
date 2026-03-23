@@ -1,10 +1,13 @@
+import os
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from sqlalchemy import create_engine
-from db.connection import SessionLocal
-from db.base import Base
-import os
+
 from app.routers import test
+from db.base import Base
+from db.connection import SessionLocal
+
 
 # TODO: this is just a placeholder file for docker compose, add new title and remove test endpoint with actual code
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/database")
