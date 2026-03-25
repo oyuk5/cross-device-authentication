@@ -7,6 +7,7 @@ from sqlalchemy import create_engine
 from app.routers import test
 from db.base import Base
 from db.connection import SessionLocal
+from db.models.mouse_movement import MouseMovement
 
 
 # TODO: this is just a placeholder file for docker compose, add new title and remove test endpoint with actual code

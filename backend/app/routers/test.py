@@ -11,6 +11,9 @@ from app.schemas.user import UserCreate, UserResponse
 from db.connection import get_db
 from db.crud.user import UserCRUD
 
+from app.schemas.mouse_movement import MouseMovementPayload
+from db.crud.mouse_movement import MovementCRUD
+
 
 router = APIRouter(prefix="/test", tags=["Temporary test endpoints"])
 
@@ -42,3 +45,11 @@ async def create_user(user: UserCreate, db: Session = Depends(get_db)):
 async def get_user(username: str, db: Session = Depends(get_db)):
     """Get user by username"""
     return UserCRUD(db).get_by_username(username)
+
+@router.post("/movements", status_code=200)
+async def receive_movements(payload: MouseMovementPayload, db: Session = Depends(get_db)):
+    try:
+        saved_count = MovementCRUD(db).create(payload)
+        return {"success": True, "saved_points": saved_count}
+    except Exception as e:
+        return {"success": False, "error": str(e)}

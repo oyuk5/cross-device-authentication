@@ -24,6 +24,8 @@ services:
       dockerfile: docker/Dockerfile.web
     ports:
       - "80:80"
+    volumes:
+      - ../web:/usr/share/nginx/html
     depends_on:
       - backend
 
