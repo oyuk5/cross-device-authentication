@@ -11,7 +11,7 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: Georgia, serif;
             background-color: #f8f9fa;
             color: #111827;
         }
@@ -105,24 +105,6 @@
             font-size: 14px;
         }
 
-        .color-list {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .color-option {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-        }
-
-        .color-option.selected {
-            outline: 2px solid #2563eb;
-            outline-offset: 2px;
-        }
-
         .apply-btn {
             width: 100%;
             padding: 12px;
@@ -209,7 +191,7 @@
 <body>
     <div class="container">
         <div class="top-bar">
-            <h2>Product Collection</h2>
+            <h2>Product Catalogue</h2>
             <div class="sort-area">
                 <span class="sort-label">Sort by:</span>
                 <button class="sort-btn">Newest ▼</button>
@@ -223,6 +205,7 @@
                     <label class="checkbox-item"><input type="checkbox"> Electronics</label>
                     <label class="checkbox-item"><input type="checkbox"> Clothing</label>
                     <label class="checkbox-item"><input type="checkbox"> Accessories</label>
+                    <label class="checkbox-item"><input type="checkbox"> Tools</label>
                 </div>
 
                 <div class="filter-group">
@@ -234,16 +217,6 @@
                     </div>
                 </div>
 
-                <div class="filter-group">
-                    <h3>Colors</h3>
-                    <div class="color-list">
-                        <div class="color-option selected" style="background:#000000;"></div>
-                        <div class="color-option" style="background:#dc2626;"></div>
-                        <div class="color-option" style="background:#2563eb;"></div>
-                        <div class="color-option" style="background:#16a34a;"></div>
-                    </div>
-                </div>
-
                 <button class="apply-btn">Apply Filters</button>
             </aside>
 
@@ -252,28 +225,38 @@
                     <span class="category-badge">Electronics</span>
                     <h4>Wireless Headphones</h4>
                     <div class="product-footer">
-                        <span class="price">$129.99</span>
+                        <span class="price">€89.99</span>
                         <button class="cart-btn">Add to Cart</button>
                     </div>
                 </div>
 
                 <div class="product-card">
-                    <span class="category-badge">Electronics</span>
-                    <h4>Smart Watch Pro</h4>
+                    <span class="category-badge">Clothing</span>
+                    <h4>Blue Vest</h4>
                     <div class="product-footer">
-                        <span class="price">$299.99</span>
+                        <span class="price">€45.99</span>
                         <button class="cart-btn">Add to Cart</button>
                     </div>
                 </div>
 
                 <div class="product-card">
                     <span class="category-badge">Accessories</span>
-                    <h4>Leather Wallet</h4>
+                    <h4>Leather Belt</h4>
                     <div class="product-footer">
-                        <span class="price">$59.99</span>
+                        <span class="price">€39.99</span>
                         <button class="cart-btn">Add to Cart</button>
                     </div>
                 </div>
+
+                <div class="product-card">
+                    <span class="category-badge">Tools</span>
+                    <h4>Metal Shovel</h4>
+                    <div class="product-footer">
+                        <span class="price">€47.09</span>
+                        <button class="cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+
             </main>
         </div>
     </div>
