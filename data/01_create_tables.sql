@@ -1,7 +1,80 @@
 -- TODO: this is just a placeholder for docker compose, replace with actual sql
 
+-- users table 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL
 );
+
+-- mouse_movements table
+CREATE TABLE mouse_movements (
+    id SERIAL PRIMARY KEY,
+    session_id INT NOT NULL,
+    x FLOAT NOT NULL,
+    y FLOAT NOT NULL,
+    timestamp TIMESTAMP NOT NULL
+    -- optionally: FOREIGN KEY (session_id) REFERENCES behavioral_sessions(id)
+);
+
+-- behavioral_sessions table (only for sessions?)
+CREATE TABLE behavioral_sessions (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id),
+    session_start TIMESTAMP NOT NULL,
+    session_end TIMESTAMP
+);
+
+-- keystrokes table, not yet clear
+CREATE TABLE keystrokes (
+    id SERIAL PRIMARY KEY,
+    session_id INT NOT NULL, -- could add FOREIGN KEY to behavioral_sessions
+    key VARCHAR(10) NOT NULL,
+    press_time TIMESTAMP NOT NULL,
+    release_time TIMESTAMP NOT NULL,
+    duration FLOAT GENERATED ALWAYS AS (EXTRACT(EPOCH FROM release_time - press_time)) STORED
+);
+
+-- dataset table test
+CREATE TABLE keystroke_features (
+    id SERIAL PRIMARY KEY,
+    subject VARCHAR(10),
+    session_index INT,
+    rep INT,
+    H_period FLOAT,
+    DD_period_t FLOAT,
+    UD_period_t FLOAT,
+    H_t FLOAT,
+    DD_t_i FLOAT,
+    UD_t_i FLOAT,
+    H_i FLOAT,
+    DD_i_e FLOAT,
+    UD_i_e FLOAT,
+    H_e FLOAT,
+    DD_e_five FLOAT,
+    UD_e_five FLOAT,
+    H_five FLOAT,
+    DD_five_Shift_r FLOAT,
+    UD_five_Shift_r FLOAT,
+    H_Shift_r FLOAT,
+    DD_Shift_r_o FLOAT,
+    UD_Shift_r_o FLOAT,
+    H_o FLOAT,
+    DD_o_a FLOAT,
+    UD_o_a FLOAT,
+    H_a FLOAT,
+    DD_a_n FLOAT,
+    UD_a_n FLOAT,
+    H_n FLOAT,
+    DD_n_l FLOAT,
+    UD_n_l FLOAT,
+    H_l FLOAT,
+    DD_l_Return FLOAT,
+    UD_l_Return FLOAT,
+    H_Return FLOAT
+);
+
+CREATE INDEX idx_keystroke_subject ON keystroke_features(subject);
+CREATE INDEX idx_keystroke_session ON keystroke_features(session_index);
+
+
