@@ -1,17 +1,31 @@
-from fastapi import FastAPI, Depends, APIRouter
-from sqlalchemy.orm import session
-from app.schemas.behavioral import KeystrokeCreate, CursorCreate
+from fastapi import Depends, APIRouter
+from sqlalchemy.orm import Session
+
+from app.schemas.mouse_movement import MouseMovementPayload
+from db.crud.mouse_movement import MovementCRUD
+from db.crud.keystroke import KeystrokeCRUD
+from app.schemas.keystroke import KeystrokePayload
 from db.connection import get_db
-from starlette import status
 
-router = APIRouter(
-    prefix="/behavioral",
-    tags=["behavioral"], )
 
-@router.post("/keystroke", status_code=201)
-async def store_keystroke(keystroke: KeystrokeCreate, db: session = Depends(get_db)):
-    pass
+router = APIRouter(prefix="/behavioral", tags=["Behavioral data collection"])
 
-@router.post("/cursor", status_code=201)
-async def store_cursor(cursor: CursorCreate, db: Session = Depends(get_db)):
-    pass
+
+@router.post("/keystrokes", status_code=200)
+async def receive_keystrokes(payload: KeystrokePayload, db: Session = Depends(get_db)):
+    """Receive and store keystrokes"""
+    try:
+        saved_count = KeystrokeCRUD(db).create(payload)
+        return {"success": True, "saved_points": saved_count}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+
+@router.post("/movements", status_code=200)
+async def receive_movements(payload: MouseMovementPayload, db: Session = Depends(get_db)):
+    """Receive and store mouse movements"""
+    try:
+        saved_count = MovementCRUD(db).create(payload)
+        return {"success": True, "saved_points": saved_count}
+    except Exception as e:
+        return {"success": False, "error": str(e)}

@@ -1,5 +1,4 @@
-# TODO: this is only placeholder for docker compose, update or remove later
-
+# TODO: this is only placeholder, update or remove later
 from pydantic import BaseModel, ConfigDict
 
 

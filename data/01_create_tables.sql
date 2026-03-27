@@ -1,6 +1,4 @@
--- TODO: this is just a placeholder for docker compose, replace with actual sql
-
--- users table 
+-- users table, temporary
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
@@ -10,7 +8,7 @@ CREATE TABLE users (
 -- mouse_movements table
 CREATE TABLE mouse_movements (
     id SERIAL PRIMARY KEY,
-    session_id INT NOT NULL,
+    session_id VARCHAR(20) NOT NULL,
     x FLOAT NOT NULL,
     y FLOAT NOT NULL,
     timestamp TIMESTAMP NOT NULL
@@ -28,8 +26,8 @@ CREATE TABLE behavioral_sessions (
 -- keystrokes table, not yet clear
 CREATE TABLE keystrokes (
     id SERIAL PRIMARY KEY,
-    session_id INT NOT NULL, -- could add FOREIGN KEY to behavioral_sessions
-    key VARCHAR(10) NOT NULL,
+    session_id VARCHAR(20) NOT NULL, -- could add FOREIGN KEY to behavioral_sessions
+    key VARCHAR(20) NOT NULL,
     press_time TIMESTAMP NOT NULL,
     release_time TIMESTAMP NOT NULL,
     duration FLOAT GENERATED ALWAYS AS (EXTRACT(EPOCH FROM release_time - press_time)) STORED
@@ -76,5 +74,3 @@ CREATE TABLE keystroke_features (
 
 CREATE INDEX idx_keystroke_subject ON keystroke_features(subject);
 CREATE INDEX idx_keystroke_session ON keystroke_features(session_index);
-
-

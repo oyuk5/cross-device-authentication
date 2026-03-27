@@ -8,6 +8,14 @@ class MovementCRUD:
         self.db = db
 
     def create(self, payload: MouseMovementPayload) -> int:
+        """Create new mouse movement
+
+        Args:
+            payload (MouseMovementPayload): mouse movement data containing x, y coordinates and timestamp
+
+        Returns:
+            int: number of rows stored in table
+        """
         db_points = [
             MouseMovement(
                 session_id=payload.session_id,
@@ -17,7 +25,6 @@ class MovementCRUD:
             )
             for point in payload.points
         ]
-
 
         self.db.add_all(db_points)
         self.db.commit()
