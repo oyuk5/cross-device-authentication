@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 
-from app.routers import test
+from app.routers import test, behavioral
 from db.base import Base
 from db.connection import SessionLocal
 from db.models.mouse_movement import MouseMovement
@@ -24,3 +24,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Backend API", lifespan=lifespan)
 
 app.include_router(test.router)
+app.include_router(behavioral.router)
