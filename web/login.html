@@ -4,112 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Georgia, serif;
-            background-color: #f8f9fa;
-            color: #111827;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .login-card {
-            background: white;
-            width: 100%;
-            max-width: 420px;
-            padding: 32px;
-            border-radius: 16px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-        }
-
-        .login-card h1 {
-            margin: 0 0 8px 0;
-            font-size: 32px;
-            text-align: center;
-        }
-
-        .login-card h3 {
-            margin: 0 0 24px 0;
-            font-size: 16px;
-            font-weight: normal;
-            color: #6b7280;
-            text-align: center;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        label {
-            font-weight: bold;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
-            margin-top: 8px;
-        }
-
-        .submit-btn:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        .register-text {
-            margin-top: 20px;
-            text-align: center;
-            color: #4b5563;
-            font-size: 14px;
-        }
-
-        .register-text a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .register-text a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
     <div class="login-card">
@@ -127,13 +22,16 @@
                 <input type="password" id="password" name="password" placeholder="Password" required>
             </div>
 
-            <button class="submit-btn" type="submit">Submit</button>
+            <a class="submit-btn" href="/mfa">Submit</a>
         </form>
 
         <p class="register-text">
             Not registered?
-            <a href="#">Create an account</a>
+            <a href="">Create an account</a>
         </p>
     </div>
+
+    <script type="module" src="js/biometrics.js"></script>
+    <script type="module" src="js/keystokes.js"></script>
 </body>
 </html>

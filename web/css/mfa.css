@@ -1,0 +1,79 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    font-family: Georgia, serif;
+    color: #111827;
+}
+
+.mfa-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.mfa-card h1 {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin: 0 0 10px 0;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.qr-section {
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.qr-code {
+    width: 250px;
+    height: 250px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.mfa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.mfa-text {
+    color: #2563eb;
+    font-weight: bold;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.mfa-text a {
+    text-decoration: none;
+}
