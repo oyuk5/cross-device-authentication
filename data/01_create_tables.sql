@@ -1,8 +1,14 @@
--- users table, temporary
+-- users table
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL
+    id                     SERIAL      PRIMARY KEY,
+    username               VARCHAR(50) UNIQUE NOT NULL,
+    password_hash          VARCHAR(255) NOT NULL,
+    mfa_enabled            BOOLEAN     NOT NULL DEFAULT FALSE,
+    account_status         VARCHAR(20) NOT NULL DEFAULT 'active'
+                                       CHECK (account_status IN ('active', 'locked', 'pending')),
+    failed_login_attempts  SMALLINT    NOT NULL DEFAULT 0,
+    lockout_until          TIMESTAMP,
+    created_at             TIMESTAMP   NOT NULL DEFAULT NOW()
 );
 
 -- mouse_movements table
@@ -70,6 +76,26 @@ CREATE TABLE keystroke_features (
     DD_l_Return FLOAT,
     UD_l_Return FLOAT,
     H_Return FLOAT
+);
+
+-- auth_sessions table
+CREATE TABLE auth_sessions (
+    id              SERIAL       PRIMARY KEY,
+    user_id         INT          NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash      VARCHAR(255) UNIQUE NOT NULL,
+    is_mfa_verified BOOLEAN      NOT NULL DEFAULT FALSE,
+    expires_at      TIMESTAMP    NOT NULL,
+    revoked         BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at      TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+
+-- mfa_factors table
+CREATE TABLE mfa_factors (
+    id         SERIAL    PRIMARY KEY,
+    user_id    INT       NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    secret     TEXT      NOT NULL,
+    verified   BOOLEAN   NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_keystroke_subject ON keystroke_features(subject);
