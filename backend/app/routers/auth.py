@@ -3,7 +3,7 @@ from uuid import uuid4
 
 from db.connection import SessionLocal
 from db.models.user import User
-from session import PostgresBackend, SessionData, cookie
+from app.session import PostgresBackend, SessionData, cookie
 
 router = APIRouter()
 
