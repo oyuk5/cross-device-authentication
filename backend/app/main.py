@@ -8,7 +8,7 @@ from app.routers import test, behavioral, auth
 from db.base import Base
 from db.connection import SessionLocal
 from db.models.mouse_movement import MouseMovement
-
+from db.models.mouse_features import MouseFeatures
 
 # TODO: this is just a placeholder file for docker compose, add new title and remove test endpoint with actual code
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/database")
