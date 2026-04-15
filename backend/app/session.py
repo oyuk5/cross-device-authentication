@@ -2,7 +2,6 @@ import hashlib
 from uuid import UUID
 from datetime import datetime, timedelta, timezone
 from typing import Optional
-
 from pydantic import BaseModel
 from fastapi_sessions.backends.session_backend import SessionBackend
 from fastapi_sessions.frontends.implementations import SessionCookie, CookieParameters

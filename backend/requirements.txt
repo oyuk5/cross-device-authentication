@@ -4,3 +4,4 @@ SQLAlchemy==2.0.48
 passlib==1.7.4
 bcrypt==5.0.0
 psycopg2-binary==2.9.11
+fa
