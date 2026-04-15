@@ -4,10 +4,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 
-from app.routers import test, behavioral
+from app.routers import test, behavioral, auth, mfa
 from db.base import Base
 from db.connection import SessionLocal
-from db.models.mouse_movement import MouseMovement
 
 
 # TODO: this is just a placeholder file for docker compose, add new title and remove test endpoint with actual code
@@ -25,3 +24,5 @@ app = FastAPI(title="Backend API", lifespan=lifespan)
 
 app.include_router(test.router)
 app.include_router(behavioral.router)
+app.include_router(auth.router)
+app.include_router(mfa.router)
