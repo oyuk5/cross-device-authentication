@@ -55,3 +55,21 @@ class UserCRUD:
         self.db.refresh(db_user)
 
         return UserResponse.model_validate(db_user)
+    
+    def save_mfa_secret(self, username: str, encryted_secret: str) -> None:
+        """Save encrypted MFA secret for the user after validation
+
+        Args:
+            username (str): username of the user to update
+            encryted_secret (str): encrypted secret key generated for the user
+
+        Raises:
+            HTTPException: if username does not exist
+        """
+        user = self.db.query(User).filter(User.username == username).first()
+        
+        if user:
+            user.mfa_secret = encryted_secret
+            self.db.commit()
+        else:
+            raise HTTPException(status_code=400, detail="Username does not exist")
