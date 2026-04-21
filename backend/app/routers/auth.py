@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Response, HTTPException, Depends
 from uuid import uuid4
+from app.schemas.user import UserCreate
 
 from db.connection import SessionLocal
 from db.models.user import User
@@ -8,14 +9,30 @@ from app.session import PostgresBackend, SessionData, cookie
 router = APIRouter()
 
 #TODO: implement password verification
-#def verify_password(plain: str, hashed: str) -> bool 
+#def verify_password(plain: str, hashed: str) -> bool
+
+
+@router.post("/register", status_code=201)
+async def register(payload: UserCreate):
+    db = SessionLocal()
+    existing = db.query(User).filter(User.username == payload.username).first()
+    if existing:
+        raise HTTPException(status_code=409, detail="Username already exists")
+
+    new_user = User(
+        username=payload.username,
+        password_hash=payload.password
+    )
+    db.add(new_user)
+    db.commit()
+    return {"message": "Registered"}
 
 #Login
 @router.post("/login")
-async def login(response: Response, username: str, password: str):
+async def login(response: Response, payload: UserCreate):
     db = SessionLocal()
-    user = db.query(User).filter(User.username == username).first()
-    if not user: #or not verify_password(...)
+    user = db.query(User).filter(User.username == payload.username).first()
+    if not user or user.password_hash != payload.password:
         raise HTTPException(status_code=401)
 
     session_id = uuid4()

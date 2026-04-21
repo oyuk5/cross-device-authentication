@@ -34,6 +34,9 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
         self.db.add(db_session)
         self.db.commit()
 
+    async def update(self, session_id: UUID, data: SessionData):
+        pass
+
     async def read(self, session_id: UUID) -> Optional[SessionData]:
         token_hash = hash_token(str(session_id))
 
