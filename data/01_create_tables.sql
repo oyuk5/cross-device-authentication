@@ -24,7 +24,7 @@ CREATE TABLE mouse_movements (
 -- behavioral_sessions table (only for sessions?)
 CREATE TABLE behavioral_sessions (
     id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id),ls
+    user_id INT REFERENCES users(id),
     session_start TIMESTAMP NOT NULL,
     session_end TIMESTAMP
 );

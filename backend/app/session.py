@@ -45,6 +45,9 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
 
         return raw_token
 
+    async def update(self, session_id: UUID, data: SessionData):
+        pass
+
     async def read(self, session_id: UUID) -> Optional[SessionData]:
         token_hash = hash_token(str(session_id))
 
@@ -63,7 +66,7 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
             return None
 
         #Session expired
-        if session.expires_at < datetime.now(timezone.utc):
+        if session.expires_at.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
             return None
 
         #Session valid
