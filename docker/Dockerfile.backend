@@ -1,5 +1,8 @@
 FROM python:3.13-slim
 
+# create user without root privilidges
+RUN groupadd -r apiuser && useradd -r -g apiuser apiuser
+
 # set working directory
 WORKDIR /app
 
@@ -8,7 +11,9 @@ COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # copy backend files
-COPY ../backend/ .
+COPY --chown=apiuser:apiuser ../backend/ .
+
+USER apiuser
 
 # expose port
 EXPOSE 8000
