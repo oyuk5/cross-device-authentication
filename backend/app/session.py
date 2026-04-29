@@ -66,7 +66,7 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
             return None
 
         #Session expired
-        if session.expires_at < datetime.now(timezone.utc):
+        if session.expires_at.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
             return None
 
         #Session valid

@@ -4,9 +4,13 @@ from uuid import uuid4
 
 from db.connection import SessionLocal
 from db.models.user import User
-from app.session import PostgresBackend, SessionData, create_access_token, decode_access_token
+from db.models.mfa_factor import MfaFactor
+from db.models.auth_session import AuthSession
+from app.session import PostgresBackend, SessionData, create_access_token, decode_access_token, hash_token
 from app.schemas.user import UserCreate
 from app.security import get_password_hash, verify_password
+from app import mfa
+from pydantic import BaseModel
 
 router = APIRouter()
 security = HTTPBearer()
@@ -26,7 +30,50 @@ async def register(payload: UserCreate):
     )
     db.add(new_user)
     db.commit()
-    return {"message": "Registered"}
+
+    secret = mfa.generate_secret()
+    factor = MfaFactor(user_id=new_user.id, secret=secret, verified=False)
+    db.add(factor)
+    db.commit()
+
+    qr_data_url = mfa.generate_qr_data_url(secret, payload.username)
+
+    return {
+        "message": "Registered",
+        "user_id": new_user.id,
+        "qr_data_url": qr_data_url,
+        "secret": secret,
+    }
+
+
+class MfaVerifySetupBody(BaseModel):
+    user_id: int
+    code: str
+
+
+@router.post("/mfa/verify-setup")
+async def mfa_verify_setup(payload: MfaVerifySetupBody):
+    db = SessionLocal()
+    factor = (
+        db.query(MfaFactor)
+        .filter(MfaFactor.user_id == payload.user_id, MfaFactor.verified == False)
+        .order_by(MfaFactor.id.desc())
+        .first()
+    )
+    if not factor:
+        raise HTTPException(status_code=404, detail="No pending MFA enrollment found")
+
+    if not mfa.verify_code(factor.secret, payload.code):
+        raise HTTPException(status_code=400, detail="Invalid code")
+
+    factor.verified = True
+    user = db.query(User).filter(User.id == payload.user_id).first()
+    if user:
+        user.mfa_enabled = True
+    db.commit()
+
+    return {"message": "MFA enrolled"}
+
 
 #Login
 @router.post("/login")
@@ -42,9 +89,10 @@ async def login(response: Response, payload: UserCreate):
 
     access_token = create_access_token(user.id, session_token)
 
+    # TODO: replace with risk engine call when behavioral model is ready
     return {"access_token": access_token,
             "token_type": "bearer",
-            "mfa_required": getattr(user, 'mfa_enabled', False),}
+            "mfa_required": True,}
 
 async def get_current_user(
         credentials: HTTPAuthorizationCredentials = Depends(security),
@@ -65,8 +113,8 @@ async def get_current_user(
 
     if not session:
         raise HTTPException(status_code=401, detail="Invalid session")
-    
-    return user_id
+
+    return user_id, session_token
 
 #Logout
 @router.post("/logout")
@@ -83,3 +131,38 @@ async def logout(credentials: HTTPAuthorizationCredentials = Depends(security),)
     await backend.delete(session_token)
 
     return {"message": "Logged out"}
+
+
+class MfaVerifyLoginBody(BaseModel):
+    code: str
+
+
+@router.post("/mfa/verify-login")
+async def mfa_verify_login(
+    payload: MfaVerifyLoginBody,
+    current=Depends(get_current_user),
+):
+    user_id, session_token = current
+    db = SessionLocal()
+
+    factor = (
+        db.query(MfaFactor)
+        .filter(MfaFactor.user_id == user_id, MfaFactor.verified == True)
+        .first()
+    )
+    if not factor:
+        raise HTTPException(status_code=400, detail="MFA not enrolled")
+
+    if not mfa.verify_code(factor.secret, payload.code):
+        raise HTTPException(status_code=400, detail="Invalid code")
+
+    session_row = (
+        db.query(AuthSession)
+        .filter(AuthSession.token_hash == hash_token(session_token))
+        .first()
+    )
+    if session_row:
+        session_row.is_mfa_verified = True
+        db.commit()
+
+    return {"message": "MFA verified"}
