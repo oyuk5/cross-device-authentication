@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from sqlalchemy import text
 from app.schemas.login_context import LoginContextCreate
 from db.models.login_context import LoginContext   
 
@@ -11,6 +12,7 @@ def create_login_context(db: Session, data: LoginContextCreate) -> LoginContext:
         browser_name=data.browser_name,
         login_timestamp_utc=data.login_timestamp_utc,
         timezone=data.timezone,
+        ip_address=data.ip_address,
     )
     db.add(record)
     db.commit()
