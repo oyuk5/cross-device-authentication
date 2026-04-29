@@ -18,6 +18,6 @@ case "$1" in
     docker compose ps
     ;;
   *)
-    echo "Usage: $0 {dev|prod|down}"
+    echo "Usage: $0 {dev|run|down|logs|status}"
     exit 1
 esac

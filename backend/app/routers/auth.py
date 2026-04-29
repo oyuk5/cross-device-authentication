@@ -130,6 +130,12 @@ async def logout(credentials: HTTPAuthorizationCredentials = Depends(security),)
     session_token = payload["sid"]
     await backend.delete(session_token)
 
+    if not payload:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    
+    session_token = payload["sid"]
+    await backend.delete(session_token)
+
     return {"message": "Logged out"}
 
 
