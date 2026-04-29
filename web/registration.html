@@ -17,25 +17,48 @@
     <div class="card p-4 shadow" style="width: 350px;">
         <h2 class="text-center mb-3">Webshop Registration</h2>
         <p class="text-center text-muted">Enter account details and create your account</p>
-        <form>
+
+        <div id="step1-account">
             <div class="mb-3">
                 <label class="form-label">Username</label>
-                <input type="text" class="form-control" placeholder="Username" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">E-mail</label>
-                <input type="email" class="form-control" placeholder="E-mail">
+                <input type="text" name="username" class="form-control" placeholder="Username" required>
             </div>
             <div class="mb-3">
                 <label class="form-label">Password</label>
-                <input type="password" class="form-control" placeholder="Password" required>
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
             </div>
-            <button type="submit" class="btn btn-dark w-100">
-                Register now
+            <button type="button" class="btn btn-dark w-100">
+                Create account
             </button>
-        </form>
+        </div>
+
+        <div id="step2-qr" style="display:none;">
+            <h5 class="text-center">Scan this QR code</h5>
+            <p class="text-center text-muted">Open Google Authenticator (or any TOTP app) and scan this code</p>
+            <div class="text-center my-3">
+                <img id="qr-image" class="img-fluid" style="max-width: 200px;">
+            </div>
+            <button type="button" class="btn btn-dark w-100">
+                Continue
+            </button>
+        </div>
+
+        <div id="step3-verify" style="display:none;">
+            <h5 class="text-center">Enter the 6-digit code</h5>
+            <p class="text-center text-muted">From your authenticator app</p>
+            <div class="mb-3">
+                <input type="text" id="mfa-code" class="form-control text-center" maxlength="6" pattern="[0-9]{6}" required>
+            </div>
+            <button type="button" class="btn btn-dark w-100">
+                Confirm
+            </button>
+        </div>
+
+        <p id="auth-message" class="text-center mt-2"></p>
     </div>
 </div>
+
+<script src="js/auth.js"></script>
 
 </body>
 </html>

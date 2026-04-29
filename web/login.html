@@ -17,24 +17,27 @@
     <div class="card p-4 shadow" style="width: 350px;">
         <h2 class="text-center mb-3">Webshop Login</h2>
         <p class="text-center text-muted">Enter login credentials</p>
-        <form>
+        <form id="login-form">
             <div class="mb-3">
                 <label class="form-label">Username</label>
-                <input type="text" class="form-control" placeholder="Username" required>
+                <input type="text" name="username" class="form-control" placeholder="Username" required>
             </div>
             <div class="mb-3">
                 <label class="form-label">Password</label>
-                <input type="password" class="form-control" placeholder="Password" required>
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
             </div>
             <button type="submit" class="btn btn-dark w-100">
                 Login
             </button>
         </form>
+        <p id="auth-message" class="text-center mt-2"></p>
         <p class="text-center mt-3">
             Not registered? <a href="/registration">Create an account</a>
         </p>
     </div>
 </div>
+
+<script src="js/auth.js"></script>
 
 </body>
 </html>
