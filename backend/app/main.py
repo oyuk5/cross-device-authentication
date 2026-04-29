@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 
-from app.routers import test, behavioral, auth, mfa
+from app.routers import test, behavioral, auth, login_context, mfa
 from db.base import Base
 from db.connection import SessionLocal
 
@@ -25,4 +25,5 @@ app = FastAPI(title="Backend API", lifespan=lifespan)
 app.include_router(test.router)
 app.include_router(behavioral.router)
 app.include_router(auth.router)
+app.include_router(login_context.router)
 app.include_router(mfa.router)

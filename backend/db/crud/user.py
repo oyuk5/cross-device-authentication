@@ -6,6 +6,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from app.schemas.user import UserCreate, UserResponse
+from app.security import get_password_hash
 from db.models.user import User
 
 
@@ -48,7 +49,10 @@ class UserCRUD:
             raise HTTPException(
                 status_code=400, detail="Username already exists")
 
-        db_user = User(username=user.username, password_hash=user.password)
+        db_user = User(
+            username=user.username, 
+            password_hash=get_password_hash(user.password)
+        )
 
         self.db.add(db_user)
         self.db.commit()

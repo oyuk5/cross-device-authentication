@@ -1,34 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="css/login.css">
+    <title>Login</title>
+
+    <!-- CSS Theme + Bootstrap -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-    <div class="login-card">
-        <h1>Webshop</h1>
-        <h3>Enter login credentials</h3>
 
-        <form action="">
-            <div class="form-group">
-                <label for="first">Enter your Username:</label>
-                <input type="text" id="first" name="first" placeholder="Username" required>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card p-4 shadow" style="width: 350px;">
+        <h2 class="text-center mb-3">Webshop Login</h2>
+        <p class="text-center text-muted">Enter login credentials</p>
+        <form id="login-form">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Username" required>
             </div>
-
-            <div class="form-group">
-                <label for="password">Enter your Password:</label>
-                <input type="password" id="password" name="password" placeholder="Password" required>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
             </div>
-
-            <a class="submit-btn" href="/mfa">Submit</a>
+            <button type="submit" class="btn btn-dark w-100">
+                Login
+            </button>
         </form>
-
-        <p class="register-text">
-            Not registered?
-            <a href="">Create an account</a>
+        <p id="auth-message" class="text-center mt-2"></p>
+        <p class="text-center mt-3">
+            Not registered? <a href="/registration">Create an account</a>
         </p>
     </div>
+</div>
+
+<script src="js/auth.js"></script>
+
 </body>
 </html>
