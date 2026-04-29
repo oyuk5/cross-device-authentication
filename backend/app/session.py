@@ -1,13 +1,19 @@
 import hashlib
+import secrets
 from uuid import UUID
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from pydantic import BaseModel
+from jose import jwt, JWTError
 from fastapi_sessions.backends.session_backend import SessionBackend
 from fastapi_sessions.frontends.implementations import SessionCookie, CookieParameters
 from fastapi_sessions.session_verifier import SessionVerifier
-
 from db.models.auth_session import AuthSession
+
+#Configs
+SECRET_KEY = "SECRETKEY"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRES = 15
 
 #Session will contain user_id instead of username
 class SessionData(BaseModel):
@@ -25,6 +31,9 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
     async def create(self, session_id: UUID, data: SessionData):
         token_hash = hash_token(str(session_id))
 
+        raw_token = secrets.token_urlsafe(32)
+        token_hash = hash_token(raw_token)
+
         db_session = AuthSession(
             user_id=data.user_id,
             token_hash=token_hash,
@@ -33,6 +42,8 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
 
         self.db.add(db_session)
         self.db.commit()
+
+        return raw_token
 
     async def update(self, session_id: UUID, data: SessionData):
         pass
@@ -62,8 +73,8 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
         return SessionData(user_id=session.user_id)
 
     #Logout
-    async def delete(self, session_id: UUID):
-        token_hash = hash_token(str(session_id))
+    async def delete(self, raw_token: str):
+        token_hash = hash_token(raw_token)
 
         session = (
             self.db.query(AuthSession)
@@ -75,29 +86,17 @@ class PostgresBackend(SessionBackend[UUID, SessionData]):
             session.revoked = True
             self.db.commit()
 
-#FastAPI requests connection
+def create_access_token(user_id: int, session_token: str):
+    payload = {
+        "sub": str(user_id), #Token is unique for each user
+        "sid": session_token,
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRES),
+    }
 
-cookie = SessionCookie(
-    cookie_name = "cookie",
-    identifier = "general_verifier",
-    auto_error = True,
-    secret_key = "HIDDENSECRETKEYTRUSTME",
-    cookie_params = CookieParameters(), #no security
-)
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
-#Session verifier
-class BasicVerifier(SessionVerifier):
-    def __init__(self, backend):
-        self.backend = backend
-
-    @property
-    def identifier(self):
-        return "general_verifier"
-
-    @property
-    def auto_error(self):
-        return True
-
-    async def verify_session(self, model: SessionData):
-        #TODO: check wether user still exists, check MFA, check account status
-        return True
+def decode_access_token(token: str):
+    try:
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except JWTError:
+        return None

@@ -40,12 +40,16 @@ if (loginForm) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password }),
-                credentials: 'include',
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.detail || 'Login failed');
 
-            window.location.href = '/';
+            localStorage.setItem('access_token', data.access_token);
+            if (data.mfa_required) {
+                window.location.href = '/mfa';
+            } else {
+                window.location.href = '/';
+            }
         } catch (err) {
             msg.style.color = 'red';
             msg.textContent = err.message;
