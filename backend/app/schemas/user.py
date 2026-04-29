@@ -16,3 +16,4 @@ class UserResponse(UserBase):
     """Schema to return a user as a response"""
     model_config = ConfigDict(from_attributes=True)
     id: int
+    mfa_secret: str | None
