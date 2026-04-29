@@ -39,6 +39,18 @@ CREATE TABLE keystrokes (
     duration FLOAT GENERATED ALWAYS AS (EXTRACT(EPOCH FROM release_time - press_time)) STORED
 );
 
+-- login_context table
+CREATE TABLE login_context (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_agent VARCHAR(512) NOT NULL,
+    device_type VARCHAR(16) NOT NULL,
+    os_name VARCHAR(64) NOT NULL,
+    browser_name VARCHAR(64) NOT NULL,
+    login_timestamp_utc DATETIME NOT NULL,
+    timezone VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- dataset table test
 CREATE TABLE keystroke_features (
     id SERIAL PRIMARY KEY,
